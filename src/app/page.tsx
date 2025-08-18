@@ -10,7 +10,8 @@ export default function Home() {
         <Link href="/csr">CSR Example</Link> <br />
         <Link href="/ssr">SSR Example</Link> <br />
         <Link href="/ssg">SSG Example</Link> <br />
-        <Link href="/isr">ISR Example</Link>
+        <Link href="/isr">ISR Example</Link> <br />
+        <Link href="/news">news</Link>
       </nav>
     </div>
   );

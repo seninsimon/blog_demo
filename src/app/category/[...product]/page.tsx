@@ -1,7 +1,7 @@
 export default function CategoryPage({ params } : {params : any}) {
   return (
     <h1>
-      Category: {params.slug.join("/")}
+      Category: {params.product.join("/")}
     </h1>
   );
 }
