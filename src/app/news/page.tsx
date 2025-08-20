@@ -1,7 +1,9 @@
-// app/news/page.tsx
-export default async function NewsPage() {
-  const res = await fetch("https://newsapi.org/v2/top-headlines?country=us&apiKey=b210efea7a8243588f80fe64cbc0173d", {
-    next: { revalidate: 60 },
+// app/dog/page.tsx
+export const revalidate = 20; // regenerate every 20 seconds
+
+export default async function DogPage() {
+  const res = await fetch("https://dog.ceo/api/breeds/image/random", {
+    next: { revalidate: 20 },
   });
   const data = await res.json();
 
@@ -9,13 +11,9 @@ export default async function NewsPage() {
 
   return (
     <div>
-      <h1>📰 Latest News</h1>
+      <h1>🐶 Random Dog</h1>
       <p>Last generated: {timestamp}</p>
-      <ul>
-        {data.articles.map((a: any, i: number) => (
-          <li key={i}>{a.title}</li>
-        ))}
-      </ul>
+      <img src={data.message} alt="dog" width={300} />
     </div>
   );
 }
